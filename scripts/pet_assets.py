@@ -24,8 +24,20 @@ ROWS = [
     ("running", 6),
     ("review", 6),
 ]
+LOOK_ROWS = [
+    ("look-000-157.5", 8),
+    ("look-180-337.5", 8),
+]
 ATLAS_W = CELL_W * COLS
 ATLAS_H = CELL_H * len(ROWS)
+
+
+def rows_for_sprite_version(sprite_version_number: int) -> list[tuple[str, int]]:
+    if sprite_version_number == 1:
+        return ROWS
+    if sprite_version_number == 2:
+        return [("idle", 7), *ROWS[1:], *LOOK_ROWS]
+    raise ValueError(f"unsupported spriteVersionNumber: {sprite_version_number}")
 
 
 def ensure_rgba(path: Path) -> Image.Image:
@@ -61,17 +73,19 @@ def compose_atlas(frames_root: Path, output_png: Path, output_webp: Path | None)
     return {"ok": True, "png": str(output_png), "webp": str(output_webp) if output_webp else None, "cells": cells}
 
 
-def validate_atlas(path: Path) -> dict:
+def validate_atlas(path: Path, sprite_version_number: int = 1) -> dict:
     image = ensure_rgba(path)
     errors = []
     warnings = []
     cells = []
+    rows = rows_for_sprite_version(sprite_version_number)
+    expected_size = (ATLAS_W, CELL_H * len(rows))
 
-    if image.size != (ATLAS_W, ATLAS_H):
-        errors.append(f"atlas is {image.size}, expected {(ATLAS_W, ATLAS_H)}")
+    if image.size != expected_size:
+        errors.append(f"atlas is {image.size}, expected {expected_size}")
 
-    if image.size == (ATLAS_W, ATLAS_H):
-        for row, (state, count) in enumerate(ROWS):
+    if image.size == expected_size:
+        for row, (state, count) in enumerate(rows):
             for col in range(COLS):
                 cell = image.crop((col * CELL_W, row * CELL_H, (col + 1) * CELL_W, (row + 1) * CELL_H))
                 nontransparent = sum(1 for p in cell.getdata() if p[3] > 0)
@@ -89,6 +103,7 @@ def validate_atlas(path: Path) -> dict:
         "mode": image.mode,
         "width": image.width,
         "height": image.height,
+        "spriteVersionNumber": sprite_version_number,
         "errors": errors,
         "warnings": warnings,
         "cells": cells,
@@ -144,6 +159,7 @@ def main() -> None:
 
     validate = sub.add_parser("validate")
     validate.add_argument("--atlas", required=True, type=Path)
+    validate.add_argument("--sprite-version-number", type=int, choices=(1, 2), default=1)
     validate.add_argument("--report", type=Path)
 
     contact = sub.add_parser("contact-sheet")
@@ -156,7 +172,7 @@ def main() -> None:
     if args.command == "compose":
         result = compose_atlas(args.frames_root, args.png, args.webp)
     elif args.command == "validate":
-        result = validate_atlas(args.atlas)
+        result = validate_atlas(args.atlas, args.sprite_version_number)
     elif args.command == "contact-sheet":
         result = contact_sheet(args.atlas, args.output)
     else:

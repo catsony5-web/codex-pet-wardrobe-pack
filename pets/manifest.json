@@ -1,6 +1,18 @@
 {
   "pets": [
     {
+      "id": "minami-rabbit-casual",
+      "folder": "minami-rabbit-casual",
+      "displayName": "Minami Rabbit Casual",
+      "spritesheetPath": "spritesheet.webp"
+    },
+    {
+      "id": "minami-space-bun",
+      "folder": "minami-space-bun",
+      "displayName": "Minami Space Bun",
+      "spritesheetPath": "spritesheet.webp"
+    },
+    {
       "id": "thorny-daily-v1",
       "folder": "thorny-daily-v1",
       "displayName": "Thorny Daily v1",

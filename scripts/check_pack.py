@@ -16,6 +16,7 @@ from pet_assets import validate_atlas
 MAX_SPRITESHEET_BYTES = 10 * 1024 * 1024
 ALLOWED_PET_FILES = {"pet.json", "spritesheet.webp", "spritesheet.png", "validation.json"}
 REQUIRED_PET_KEYS = {"id", "displayName", "description", "spritesheetPath"}
+OPTIONAL_PET_KEYS = {"spriteVersionNumber"}
 
 
 def read_json(path: Path) -> dict:
@@ -64,9 +65,14 @@ def validate_pet_folder(folder: Path) -> dict:
     if missing:
         errors.append(f"missing pet.json keys: {', '.join(missing)}")
 
-    extra = sorted(keys - REQUIRED_PET_KEYS)
+    extra = sorted(keys - REQUIRED_PET_KEYS - OPTIONAL_PET_KEYS)
     if extra:
         warnings.append(f"ignored pet.json keys: {', '.join(extra)}")
+
+    sprite_version_number = metadata.get("spriteVersionNumber", 1)
+    if sprite_version_number not in {1, 2}:
+        errors.append("spriteVersionNumber must be 1 or 2")
+        sprite_version_number = 1
 
     pet_id = metadata.get("id")
     if pet_id != folder.name:
@@ -90,20 +96,23 @@ def validate_pet_folder(folder: Path) -> dict:
 
     atlas_report = None
     if spritesheet is not None and spritesheet.exists():
-        atlas_report = validate_atlas(spritesheet)
+        atlas_report = validate_atlas(spritesheet, sprite_version_number)
         if not atlas_report["ok"]:
             errors.extend(atlas_report["errors"])
 
     png = folder / "spritesheet.png"
     if png.exists():
+        expected_height = 1872 if sprite_version_number == 1 else 2288
+        expected_size = (1536, expected_height)
         with Image.open(png) as image:
-            if image.size != (1536, 1872):
-                errors.append(f"spritesheet.png is {image.size}, expected (1536, 1872)")
+            if image.size != expected_size:
+                errors.append(f"spritesheet.png is {image.size}, expected {expected_size}")
 
     return {
         "folder": folder.name,
         "id": pet_id,
         "displayName": metadata.get("displayName"),
+        "spriteVersionNumber": sprite_version_number,
         "ok": not errors,
         "errors": errors,
         "warnings": warnings,
