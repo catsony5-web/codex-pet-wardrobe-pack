@@ -8,12 +8,15 @@ This repository is prepared as a neutral public-sharing package. It intentionall
 
 | Pet | Folder | Preview | Notes |
 | --- | --- | --- | --- |
+| Blue Meadow White Cat | `pets/blue-meadow-white-cat` | `previews/blue-meadow-white-cat-contact-sheet.png` | Luminous storybook white kitten with crystal-blue eyes, a cornflower charm, detailed task-state motion, and 16 look directions. |
 | Minami Rabbit Casual | `pets/minami-rabbit-casual` | `previews/minami-rabbit-casual-contact-sheet.png` | v2 casual version with a high ponytail, black tote, and white rabbit plush. |
 | Minami Space Bun | `pets/minami-space-bun` | `previews/minami-space-bun-contact-sheet.png` | v2 navy school-uniform version with space buns, neutral-to-smile expressions, and task-ready motions. |
 | Thorny Daily v1 | `pets/thorny-daily-v1` | `previews/thorny-daily-v1-contact-sheet.png` | Original cozy daily-outfit version. |
 | Thorny Shadow v1 | `pets/thorny-shadow-v1` | `previews/thorny-shadow-v1-contact-sheet.png` | Dark action-outfit version with combat-style work, review, and mishap motions. |
 
 ## Preview
+
+![Blue Meadow White Cat contact sheet](previews/blue-meadow-white-cat-contact-sheet.png)
 
 ![Minami Rabbit Casual contact sheet](previews/minami-rabbit-casual-contact-sheet.png)
 
@@ -29,21 +32,23 @@ Copy the pet folders you want into your Codex pets directory:
 
 ```sh
 mkdir -p ~/.codex/pets
-cp -R pets/minami-rabbit-casual pets/minami-space-bun ~/.codex/pets/
+cp -R pets/blue-meadow-white-cat pets/minami-rabbit-casual pets/minami-space-bun ~/.codex/pets/
 ```
 
 On Windows PowerShell:
 
 ```powershell
 New-Item -ItemType Directory -Force "$HOME\.codex\pets"
+Copy-Item -Recurse pets\blue-meadow-white-cat "$HOME\.codex\pets\"
 Copy-Item -Recurse pets\minami-rabbit-casual "$HOME\.codex\pets\"
 Copy-Item -Recurse pets\minami-space-bun "$HOME\.codex\pets\"
 ```
 
-For direct sharing, download either root ZIP, extract it, and place its single pet folder under `~/.codex/pets`:
+For direct sharing, download a root ZIP, extract it, and place its single pet folder under `~/.codex/pets`:
 
 - [`minami-rabbit-casual-codex-pet.zip`](minami-rabbit-casual-codex-pet.zip)
 - [`minami-space-bun-codex-pet.zip`](minami-space-bun-codex-pet.zip)
+- [`blue-meadow-white-cat-codex-pet.zip`](blue-meadow-white-cat-codex-pet.zip)
 
 Then open Codex settings and choose the custom pet from Appearance > Pets.
 
@@ -73,6 +78,7 @@ See [docs/SPRITE_SPEC.md](docs/SPRITE_SPEC.md) for the row mapping.
 
 ```sh
 python3 scripts/check_pack.py
+python3 scripts/pet_assets.py validate --atlas pets/blue-meadow-white-cat/spritesheet.webp --sprite-version-number 2
 python3 scripts/pet_assets.py validate --atlas pets/minami-rabbit-casual/spritesheet.webp --sprite-version-number 2
 python3 scripts/pet_assets.py validate --atlas pets/minami-space-bun/spritesheet.webp --sprite-version-number 2
 python3 scripts/pet_assets.py validate --atlas pets/thorny-daily-v1/spritesheet.webp
@@ -83,6 +89,7 @@ python3 scripts/pet_assets.py validate --atlas pets/thorny-shadow-v1/spritesheet
 
 ## Changelog
 
+- 2026-09-04: Added `blue-meadow-white-cat`, a luminous painterly white kitten with polished task-state motion and 16 look directions.
 - 2026-07-29: Added `minami-rabbit-casual` and `minami-space-bun` as high-resolution v2 pets with complete state and direction sets.
 - 2026-07-29: Added v2 atlas validation and direct-share ZIP packages.
 - 2026-05-02: Added `thorny-shadow-v1`, a dark action-outfit variant. The public pack now contains two installable Codex pets.

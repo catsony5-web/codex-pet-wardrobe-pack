@@ -1,6 +1,12 @@
 {
   "pets": [
     {
+      "id": "blue-meadow-white-cat",
+      "folder": "blue-meadow-white-cat",
+      "displayName": "Blue Meadow White Cat",
+      "spritesheetPath": "spritesheet.webp"
+    },
+    {
       "id": "minami-rabbit-casual",
       "folder": "minami-rabbit-casual",
       "displayName": "Minami Rabbit Casual",
